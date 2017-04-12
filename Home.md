@@ -1,14 +1,35 @@
-**Project Description**
-linq2indexeddb makes it easier for JavaScript developpers to make use of the client side database: IndexedDB.
+# Getting started
+Opening a connection to the IndexedDB can simply be done by creating a new Linq2IndexedDB object. The most simple way to do this is by only passing the name of the database you want to adress. If the database doesn't exists, it will be created for you.
 
-With linq2indexeddb developpers can add, update, delete and search data on an easy way without having to think how to put up an connection, handeling transaction, etc. For now this project is still in development, so everything is subject to change.
+{{
+var dbContext = new linq2indexedDB.DbContext("dbName");
+}} When you only provide a database name, the framework is marked auto create. This means everything you need (object store or index) will be created when called. If it didn't exist already ofcourse.
 
-Now only the basic CRUD operations are supported. In the near future this will be extended to multiple where clauses, joins, ...
+If you prefere to control the databasestructure, you can do this by adding a database configuration object when you create the database connection. 
 
-This framework is also available on nuget! [ http://nuget.org/packages?q=linq2indexeddb]( http://nuget.org/packages?q=linq2indexeddb) and a working sample of the framework can be found on [ http://linq2Indexeddb.kristofdegrave.be]( http://linq2Indexeddb.kristofdegrave.be)
+{{
+var dbContext = new linq2indexedDB.DbContext("dbName", dbConfig);
+}} Ways to configure the database can be found in the chapter [Database Configuration](Database-Configuration)
 
-You can also run the unit tests of the framework on the following url: [http://linq2indexeddb.kristofdegrave.be/test/](http://linq2indexeddb.kristofdegrave.be/test/). These tests are still under construction and will increase in number in the near future.
+With a third optinal parameter, you can define if you want to make use of the IndexedDB viewer. The viewer allows you to take a look inside your database while debugging. You can see the following information:
+* The linq2IndexedDB configuration
+* The name of the database
+* The current version of the database
+* Object stores present in the database (configuration and data)
+* Indexes present in the database (configuration and data)
+{{
+var dbContext = new linq2indexedDB.DbContext("dbName", dbConfig, true);
+}} This option is by default set to false, this is because this information needs to be refreshed everytime something changes in the database. For more information about the viewer: [http://www.kristofdegrave.be/2012/07/linq2indexeddb-debugging-indexeddb.html](http://www.kristofdegrave.be/2012/07/linq2indexeddb-debugging-indexeddb.html)
 
-To ensure that the framework works on multiple browsers/platforms, browserstack ([ http://www.browserstack.com]( http://www.browserstack.com)) will be used to test all possibilities.
-
-**Update**: The new version of the linq2indexedDB library is now available for download.
+The linq2indexedDB object has the following namespaces
+* [linq](linq) (version 1.0.*, obsolete)
+* [core](core) (version 1.1.*)
+* [DbContext](DbContext) (version 1.1.*)
+* [Event](Event) (version 1.1.*)
+* [filters](filters) (version 1.1.*)
+* [json](json) (version 1.1.*)
+* [logging](logging) (version 1.1.*)
+* [promises](promises) (version 1.1.*)
+* [worker](worker) (version 1.1.*)
+Information on how to use the framework can be found on the following blogpost:
+[http://www.kristofdegrave.be/2012/05/using-linq-to-indexed-db.html](http://www.kristofdegrave.be/2012/05/using-linq-to-indexed-db.html)
